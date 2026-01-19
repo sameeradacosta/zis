@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+  --primary-blue: #1e88e5;
+  --dark-blue: #1565c0;
+  --light-blue: #e3f2fd;
+}
+.app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+.top-bar {
+  background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+  color: white;
+  padding: 14px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #f5faff, #e3f2fd);
+}
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.card p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+.card input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #d0d7e2;
+  font-size: 14px;
+  outline: none;
+}
+
+.card input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 2px rgba(30,136,229,0.15);
+}
+.card button {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.card button:hover {
+  background: var(--dark-blue);
+}
+.card .secondary {
+  background: #f1f5f9;
+  color: var(--primary-blue);
+  margin-top: 10px;
+}
+
+.card .secondary:hover {
+  background: #e3f2fd;
+}
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--primary-blue);
+}
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+.input-group {
+  margin-bottom: 18px;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+
+  </style>
+</head>
+<body>
+  
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+
+<div class="top-bar">Login</div>
+
+<div class="container">
+  <div class="card">
+    <h3>Welcome Back 👋</h3>
+    <p>Please login to continue</p>
+
+ <form id="loginForm">
+  <div class="input-group">
+    <input type="email" name="email" placeholder="Email" required>
+    <span class="error" id="emailError"></span>
+  </div>
+
+  <div class="input-group">
+    <input type="password" name="password" placeholder="Password" required>
+    <span class="error" id="passError"></span>
+  </div>
+
+  <button type="submit">Login</button>
+  <p id="loginMsg"></p>
+</form>
+
+
+    
+    <form action="register.html">
+      <button class="secondary" type="submit">
+        Create New Account
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="index.html"><strong>🏠</strong>Home</a>
+  <a href="login.html"><strong>🔐</strong>Login</a>
+</div>
+<script>
+const emailInput = document.querySelector("input[name='email']");
+const passInput = document.querySelector("input[name='password']");
+
+const emailError = document.getElementById("emailError");
+const passError = document.getElementById("passError");
+const msg = document.getElementById("loginMsg");
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// EMAIL — validate ONLY after user finishes typing (blur)
+emailInput.addEventListener("blur", () => {
+  const value = emailInput.value;
+
+  if (value === "") {
+    emailError.innerText = "";
+    return;
+  }
+
+  if (!emailRegex.test(value)) {
+    emailError.innerText = "Enter a valid email (example@domain.com)";
+  } else {
+    emailError.innerText = "";
+  }
+});
+
+// Clear error while typing
+emailInput.addEventListener("input", () => {
+  emailError.innerText = "";
+});
+
+// PASSWORD — login level (only empty check)
+passInput.addEventListener("blur", () => {
+  if (passInput.value === "") {
+    passError.innerText = "Password cannot be empty";
+  } else {
+    passError.innerText = "";
+  }
+});
+
+passInput.addEventListener("input", () => {
+  passError.innerText = "";
+});
+
+// SUBMIT
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let valid = true;
+
+  if (!emailRegex.test(emailInput.value)) {
+    emailError.innerText = "Enter a valid email (example@domain.com)";
+    valid = false;
+  }
+
+  if (passInput.value === "") {
+    passError.innerText = "Password cannot be empty";
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  msg.style.color = "green";
+  msg.innerText = "Login successful! Redirecting...";
+
+  setTimeout(() => {
+    window.location.href = "dashboard.html";
+  }, 700);
+});
+</script>
+
+</body>
+</html>

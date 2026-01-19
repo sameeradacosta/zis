@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prescription History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+    /* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7ff;
+  color: #1a1a1a;
+}
+
+/* ---------- Top Bar ---------- */
+.top-bar {
+  width: 100%;
+  padding: 18px 20px;
+  background: linear-gradient(90deg, #5b7cff, #2fd2ff);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Main Container ---------- */
+.container {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 10px;
+  padding-bottom: 140px; /* space for footer */
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin: 16px 0;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e6e8ff;
+  position: relative;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: #1b2a4a;
+}
+
+.muted {
+  color: #6c7484;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Tag Style ---------- */
+.tag {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tag {
+  background: #dff7e3;
+  color: #1a7f3c;
+}
+
+/* Completed Tag */
+.card:nth-child(3) .tag {
+  background: #ffd6d6;
+  color: #c43030;
+}
+
+/* ---------- Button ---------- */
+button.secondary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2a44;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button.secondary:hover {
+  transform: translateY(-2px);
+  background: #f2f6ff;
+}
+
+/* ---------- Bottom Navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #e9ecef;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #1f2a44;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.bottom-nav a strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+  </style>
+</head>
+<body>
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+<div class="top-bar">📄 Prescription History</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Dr. A. Sharma</h3>
+    <p class="muted">10 Jan 2026</p>
+    <p>• Metformin 500mg — Once daily</p>
+    <p>• Multivitamin — Morning</p>
+    <span class="tag">Ongoing</span>
+  </div>
+
+  <div class="card">
+    <h3>Dr. R. Naik</h3>
+    <p class="muted">22 Dec 2025</p>
+    <p>• Atorvastatin — Night</p>
+    <p>• Paracetamol — SOS</p>
+    <span class="tag">Completed</span>
+  </div>
+
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+</div>
+
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="reports.html"><strong>📄</strong>Reports</a>
+</div>
+
+</body>
+</html>

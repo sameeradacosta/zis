@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn More | SmartCare HMS</title>
+
+  <style>
+    :root{
+      --blue1:#0b3d91;
+      --blue2:#1f6fe3;
+      --light:#f4f7ff;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#666;
+      --shadow: 0 12px 25px rgba(0,0,0,0.12);
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--text);
+    }
+
+    /* TOP BAR */
+    .top-bar{
+      background: linear-gradient(135deg, var(--blue2), var(--blue1));
+      color: white;
+      padding: 18px;
+      font-weight: 800;
+      font-size: 18px;
+      text-align:center;
+      position: sticky;
+      top:0;
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .logo{
+      position:absolute;
+      top:14px;
+      left:16px;
+      width: 140px;
+    }
+
+    .logo img{
+      width: 100%;
+    }
+
+    /* MAIN */
+    .container{
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 120px;
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e6e6e6;
+      margin-bottom: 16px;
+    }
+
+    h2{
+      margin: 0 0 10px;
+      color: var(--blue1);
+    }
+
+    p{
+      margin: 8px 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Stats */
+    .stats{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat{
+      flex:1;
+      background: #f2f7ff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #dfe7ff;
+      text-align:center;
+    }
+    .stat h3{
+      margin:0;
+      font-size: 20px;
+      color: var(--blue1);
+    }
+    .stat p{
+      margin: 4px 0 0;
+      font-size: 13px;
+    }
+
+    /* Doctor list */
+    .doctor{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #e6e6e6;
+      margin-bottom: 10px;
+      background: #fbfbff;
+    }
+    .doctor strong{
+      color: var(--blue1);
+    }
+    .doctor span{
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Services */
+    .services{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .service{
+      background: #f2f7ff;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid #dfe7ff;
+    }
+    .service h4{
+      margin:0 0 6px;
+      color: var(--blue1);
+    }
+    .service p{
+      margin:0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Trust badges */
+    .badges{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .badge{
+      background: white;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+      font-weight: 700;
+      color: var(--blue1);
+    }
+
+    /* Footer */
+    .footer{
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      display:flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      border-top: 1px solid #ddd;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+    }
+    .footer a{
+      text-decoration:none;
+      font-weight: 700;
+      color: var(--blue2);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .grid{
+        grid-template-columns: 1fr;
+      }
+      .services{
+        grid-template-columns: 1fr;
+      }
+    }
+    .back-btn{
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--blue2), var(--blue1));
+  color: white;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.back-btn:hover{
+  opacity: 0.95;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    Learn More
+  </div>
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="logo.png" alt="SmartCare HMS Logo">
+  </div>
+
+  <div class="container">
+
+    <!-- ABOUT -->
+    <div class="card">
+      <h2>About SmartCare Hospital</h2>
+      <p>
+        SmartCare Hospital has been serving the community for <strong>over 54 years</strong> since <strong>1970</strong>. 
+        Our mission is to provide trusted, affordable, and world-class healthcare to every patient.
+      </p>
+
+      <div class="grid">
+        <div>
+          <h3>Hospital Facts</h3>
+          <p><strong>Established:</strong> 1970</p>
+          <p><strong>Location:</strong> Downtown City, Main Street</p>
+          <p><strong>Type:</strong> Multi-specialty Hospital</p>
+          <p><strong>Patients served:</strong> 5000+ monthly</p>
+        </div>
+
+        <div>
+          <h3>Reputation</h3>
+          <p><strong>Trust Score:</strong> 4.8 / 5</p>
+          <p><strong>Certified:</strong> ISO 9001 & NABH</p>
+          <p><strong>Experience Grade:</strong> A+ (High Reliability)</p>
+          <p><strong>24/7 Emergency:</strong> Yes</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>54+</h3>
+          <p>Years of Service</p>
+        </div>
+        <div class="stat">
+          <h3>120+</h3>
+          <p>Doctors & Staff</p>
+        </div>
+        <div class="stat">
+          <h3>200+</h3>
+          <p>Successful Surgeries Monthly</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCTORS -->
+    <div class="card">
+      <h2>Our Doctors</h2>
+
+      <div class="doctor">
+        <div>
+          <strong>Dr. A. Sharma</strong>
+          <p>Cardiology</p>
+        </div>
+        <span>Experience: 15 yrs</span>
+      </div>
+
+      <div class="doctor">
+        <div>
+          <strong>Dr. R. Nair</strong>
+          <p>Orthopedics</p>
+        </div>
+        <span>Experience: 12 yrs</span>
+      </div>
+
+      <div class="doctor">
+        <div>
+          <strong>Dr. S. Mehta</strong>
+          <p>Neurology</p>
+        </div>
+        <span>Experience: 18 yrs</span>
+      </div>
+
+      <div class="doctor">
+        <div>
+          <strong>Dr. P. Desai</strong>
+          <p>Radiology</p>
+        </div>
+        <span>Experience: 10 yrs</span>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="card">
+      <h2>Departments & Services</h2>
+      <div class="services">
+        <div class="service">
+          <h4>🫀 Cardiology</h4>
+          <p>Heart checkups, ECG, surgery & monitoring.</p>
+        </div>
+        <div class="service">
+          <h4>🦴 Orthopedics</h4>
+          <p>Bone care, fractures & joint surgery.</p>
+        </div>
+        <div class="service">
+          <h4>🧠 Neurology</h4>
+          <p>Brain & nerve treatment, ICU support.</p>
+        </div>
+        <div class="service">
+          <h4>🩺 General Medicine</h4>
+          <p>General health checkups & diagnosis.</p>
+        </div>
+        <div class="service">
+          <h4>🧪 Lab & Pathology</h4>
+          <p>Blood tests, reports & pathology.</p>
+        </div>
+        <div class="service">
+          <h4>🩻 Radiology</h4>
+          <p>X-ray, MRI, CT Scan & ultrasound.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="card">
+      <h2>Trust & Certification</h2>
+      <div class="badges">
+        <div class="badge">🏆 ISO 9001 Certified</div>
+        <div class="badge">🛡️ NABH Approved</div>
+        <div class="badge">🌟 4.8 Trust Score</div>
+        <div class="badge">🧑‍⚕️ 120+ Doctors</div>
+        <div class="badge">🚑 24/7 Emergency</div>
+      </div>
+    </div>
+
+    <!-- GO BACK BUTTON -->
+<div class="card">
+  <button class="back-btn" onclick="location.href='index.html'">
+    ⬅ Go Back
+  </button>
+</div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <a href="dashboard.html">📋 Home</a>
+    <a href="appointment.html">📅 Book</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="emergency.html">🚑 Support</a>
+  </div>
+
+</body>
+</html>

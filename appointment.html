@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Appointment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+  :root{
+    --blue1:#0d47a1;
+    --blue2:#1976d2;
+    --light:#f4f8ff;
+    --card:#ffffff;
+    --text:#333;
+    --muted:#666;
+    --shadow: 0 12px 25px rgba(0,0,0,0.12);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f9fbff);
+    color: var(--text);
+  }
+
+  .top-bar{
+    background: linear-gradient(135deg, var(--blue2), var(--blue1));
+    color: white;
+    padding: 18px;
+    font-weight: 700;
+    font-size: 18px;
+    text-align:center;
+    position: sticky;
+    top:0;
+    z-index: 10;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  .container{
+    max-width: 520px;
+    margin: 24px auto;
+    padding: 0 16px 80px;
+  }
+
+  .card{
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e5e5e5;
+  }
+
+  .card h3{
+    margin: 0 0 8px;
+    color: var(--blue1);
+    font-size: 20px;
+  }
+
+  .muted{
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: -6px;
+    margin-bottom: 14px;
+  }
+
+  input{
+    width:100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #d7d7d7;
+    margin-bottom: 14px;
+    font-size: 14px;
+    outline:none;
+    transition: border 0.2s ease;
+  }
+
+  input:focus{
+    border-color: var(--blue2);
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.12);
+  }
+
+  button{
+    width:100%;
+    padding: 14px;
+    border-radius: 12px;
+    border:none;
+    font-size: 16px;
+    font-weight: 700;
+    background: var(--blue2);
+    color:white;
+    cursor:pointer;
+    margin-top: 10px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  button:hover{
+    transform: translateY(-2px);
+    background: var(--blue1);
+  }
+
+  button.secondary{
+    background: #e3f2fd;
+    color: var(--blue2);
+  }
+
+  .secondary:hover{
+    background: #cfe6ff;
+  }
+
+  .doctor-list{
+    list-style:none;
+    padding: 0;
+    margin-top: -4px;
+    border-radius: 12px;
+    border: 1px solid #d7d7d7;
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+  }
+
+  .doctor-list li{
+    padding: 12px 14px;
+    border-bottom: 1px solid #eee;
+    cursor:pointer;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+  }
+
+  .doctor-list li:hover{
+    background: #f2f7ff;
+  }
+
+  .doctor-list li span{
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .bottom-nav{
+    display:flex;
+    justify-content: space-around;
+    position: fixed;
+    bottom:0;
+    width:100%;
+    background: white;
+    border-top: 1px solid #ddd;
+    padding: 10px 0;
+    box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+  }
+
+  .bottom-nav a{
+    text-decoration:none;
+    font-weight: 700;
+    color: var(--blue2);
+    font-size: 13px;
+  }
+
+  @media (max-width: 480px){
+    .container{ padding-bottom: 100px; }
+    .card{ padding: 16px; }
+    input{ padding: 12px; }
+    button{ padding: 13px; }
+  }
+</style>
+
+</head>
+<body>
+
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+<div class="top-bar">📅 Book Appointment</div>
+
+<div class="container">
+  <div class="card">
+    <h3>Schedule Your Visit</h3>
+    <p class="muted">Choose doctor, date & time</p>
+
+    <!-- Doctor search / select -->
+    <input
+      type="text"
+      id="doctorInput"
+      placeholder="Select doctor or department"
+      autocomplete="off"
+    >
+
+    <!-- Dropdown list -->
+    <ul id="doctorList" class="doctor-list"></ul>
+
+    <!-- Date & time -->
+    <input type="date" id="date">
+    <input type="time" id="time">
+
+    <button onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+
+  <!-- BACK BUTTON -->
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+</div>
+
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="appointment.html"><strong>📅</strong>Book</a>
+</div>
+
+<script>
+  const doctors = [
+    { name: "Nahali Naik", type: "Cardiology" },
+    { name: "Ravi Desai", type: "Neurology" },
+    { name: "Meera Sharma", type: "Dermatology" },
+    { name: "Arjun Patel", type: "Orthopedics" },
+    { name: "Sanya Kapoor", type: "Pediatrics" },
+    { name: "Rajesh Iyer", type: "General Physician" }
+  ];
+
+  const doctorInput = document.getElementById("doctorInput");
+  const doctorList = document.getElementById("doctorList");
+
+  // 🔹 Show all doctors on focus
+  doctorInput.addEventListener("focus", () => showDoctors(doctors));
+
+  // 🔹 Filter as user types
+  doctorInput.addEventListener("input", () => {
+    const value = doctorInput.value.toLowerCase();
+    const filtered = doctors.filter(doc =>
+      doc.name.toLowerCase().includes(value) ||
+      doc.type.toLowerCase().includes(value)
+    );
+    showDoctors(filtered);
+  });
+
+  function showDoctors(list) {
+    doctorList.innerHTML = "";
+    if (list.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "No doctors found";
+      li.style.color = "#777";
+      doctorList.appendChild(li);
+      return;
+    }
+
+    list.forEach(doc => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${doc.name}</strong> <span>${doc.type}</span>`;
+      li.onclick = () => {
+        doctorInput.value = `${doc.name} — ${doc.type}`;
+        doctorList.innerHTML = "";
+      };
+      doctorList.appendChild(li);
+    });
+  }
+
+  // 🔹 Close dropdown on outside click
+  document.addEventListener("click", e => {
+    if (!doctorInput.contains(e.target) && !doctorList.contains(e.target)) {
+      doctorList.innerHTML = "";
+    }
+  });
+
+  function confirmBooking() {
+    const doctor = doctorInput.value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    if (!doctor || !date || !time) {
+      alert("Please fill all details");
+      return;
+    }
+
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+    // 🔹 Check if this doctor is already booked at the same date & time
+    const slotTaken = appointments.some(
+      app => app.doctor === doctor && app.date === date && app.time === time
+    );
+
+    if (slotTaken) {
+      alert("⛔ This doctor is already booked at this time. Please choose another slot.");
+      return;
+    }
+
+    // 🔹 Save appointment
+    appointments.push({ doctor, date, time });
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    // 🔹 Save last booking for confirmation page
+    localStorage.setItem("lastBooking", JSON.stringify({ doctor, date, time }));
+
+    // 🔹 Go to confirmation page
+    window.location.href = "confirmation.html";
+  }
+  // This ensures clicking the whole input opens the picker
+document.getElementById("date").addEventListener("click", function() {
+  this.showPicker();
+});
+
+document.getElementById("time").addEventListener("click", function() {
+  this.showPicker();
+});
+
+</script>
+<script>
+  const dateInput = document.getElementById("date");
+  const timeInput = document.getElementById("time");
+
+  // Set minimum date to today
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  const minDate = `${yyyy}-${mm}-${dd}`;
+  dateInput.setAttribute('min', minDate);
+
+  // Function to validate time based on selected date
+  function validateTime() {
+    const selectedDate = new Date(dateInput.value);
+    const now = new Date();
+
+    if (
+      selectedDate.getFullYear() === now.getFullYear() &&
+      selectedDate.getMonth() === now.getMonth() &&
+      selectedDate.getDate() === now.getDate()
+    ) {
+      // If today, set min time to current time
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(Math.ceil(now.getMinutes() / 5) * 5).padStart(2, '0');
+      timeInput.setAttribute('min', `${hours}:${minutes}`);
+    } else {
+      timeInput.removeAttribute('min');
+    }
+  }
+
+  dateInput.addEventListener('change', validateTime);
+  validateTime();
+
+  // Final Booking Validation
+  function confirmBooking() {
+    const doctor = doctorInput.value;
+    const date = dateInput.value;
+    const time = timeInput.value;
+
+    if (!doctor || !date || !time) {
+      alert("Please fill all details");
+      return;
+    }
+
+    // Check if time is within allowed slots
+    const [hour, minute] = time.split(':').map(Number);
+    const timeValue = hour * 60 + minute;
+
+    const morningStart = 8 * 60;   // 8:00 AM
+    const morningEnd = 13 * 60;    // 1:00 PM
+    const eveningStart = 14 * 60;  // 2:00 PM
+    const eveningEnd = 18 * 60;    // 6:00 PM
+
+    if (
+      !(
+        (timeValue >= morningStart && timeValue < morningEnd) ||
+        (timeValue >= eveningStart && timeValue <= eveningEnd)
+      )
+    ) {
+      alert("⛔ You can only book between 8 AM - 1 PM or 2 PM - 6 PM.");
+      return;
+    }
+
+    // Final check for past booking
+    const selectedDateTime = new Date(`${date}T${time}`);
+    const now = new Date();
+    if (selectedDateTime < now) {
+      alert("⛔ You cannot book a slot in the past!");
+      return;
+    }
+
+    // Save booking (your existing code)
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    const slotTaken = appointments.some(
+      app => app.doctor === doctor && app.date === date && app.time === time
+    );
+
+    if (slotTaken) {
+      alert("⛔ This doctor is already booked at this time.");
+      return;
+    }
+
+    appointments.push({ doctor, date, time });
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+    localStorage.setItem("lastBooking", JSON.stringify({ doctor, date, time }));
+
+    window.location.href = "confirmation.html";
+  }
+
+  // open pickers on click
+  dateInput.addEventListener("click", () => dateInput.showPicker());
+  timeInput.addEventListener("click", () => timeInput.showPicker());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SmartCare HMS</title>
+
+  <style>
+    :root{
+      --blue1:#0d47a1;
+      --blue2:#1976d2;
+      --light:#f4f8ff;
+      --card:#ffffff;
+      --text:#333;
+      --muted:#777;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    *{
+      box-sizing: border-box;
+    }
+
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--text);
+    }
+
+    /* HEADER */
+    .header{
+      background: linear-gradient(135deg, var(--blue2), var(--blue1));
+      padding: 16px 18px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      color:white;
+      position: sticky;
+      top:0;
+      z-index: 100;
+    }
+
+    .logo{
+      font-weight: 700;
+      font-size: 22px;
+    }
+
+    .logo span{
+      color:#fff;
+      opacity:0.9;
+    }
+
+    .header-right{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .notif{
+      width:38px;
+      height:38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+    }
+
+    .profile img{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,0.7);
+    }
+
+    .profile-name{
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* CONTAINER */
+    .container{
+      padding: 18px;
+      max-width: 1100px;
+      margin: auto;
+      padding-bottom: 90px; /* footer space */
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* CARD */
+    .card{
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3{
+      margin:0 0 6px;
+      color: var(--blue1);
+    }
+
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STATS CARDS */
+    .stats-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .stat-card{
+      background: #f2f7ff;
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration:none;
+      color:#111;
+      border:1px solid #e5e5e5;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .stat-card h4{
+      margin:0;
+      color: var(--blue1);
+      font-size: 16px;
+    }
+
+    .stat-card p{
+      margin: 6px 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stat-card h2{
+      margin: 0;
+      font-size: 28px;
+      color: var(--blue2);
+    }
+
+    /* APPOINTMENT LIST */
+    .appointment-item{
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+      background: #fbfdff;
+    }
+
+    .appointment-item h4{
+      margin:0;
+      font-size: 16px;
+    }
+
+    .appointment-item p{
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .appointment-actions{
+      margin-top: 10px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+    }
+
+    .tag{
+      background: #c8e6c9;
+      color: #2e7d32;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cancel-btn{
+      border:none;
+      background: transparent;
+      color: #d32f2f;
+      cursor:pointer;
+      font-weight: 700;
+    }
+
+    /* BUTTONS */
+    button{
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border:none;
+      font-weight: 700;
+      cursor:pointer;
+      background: var(--blue2);
+      color:white;
+      margin-top: 10px;
+    }
+
+    button.secondary{
+      background: #e3f2fd;
+      color: var(--blue2);
+    }
+
+    /* FOOTER */
+    .footer{
+      background: white;
+      padding: 12px;
+      border-top: 1px solid #ddd;
+      position: fixed;
+      bottom:0;
+      width:100%;
+      display:flex;
+      justify-content: space-around;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+      z-index: 99;
+    }
+
+    .footer a{
+      text-decoration:none;
+      color: var(--blue2);
+      font-weight: 700;
+      text-align:center;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px){
+      .stats-grid{
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px){
+      .header{
+        padding: 14px;
+      }
+      .card{
+        padding: 14px;
+      }
+      .profile-name{
+        display:none;
+      }
+    }
+    .notif-icon {
+  position: relative;
+  font-size: 22px;
+  text-decoration: none;
+  color: #1e88e5;
+}
+
+.notif-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: red;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">SmartCare <span>HMS</span></div>
+    <div class="header-right">
+    <a href="notification.html" class="notif-icon">
+  🔔
+  <span class="notif-badge">2</span>
+</a>
+
+      <div class="profile">
+        <a href="profile.html" class="profile">
+  <img src="pfp.webp" alt="Profile">
+</a>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+
+      <!-- WELCOME CARD -->
+      <div class="card">
+        <h3></h3>
+        <h3>Welcome Back <span id="userName"></span>👋</h3>
+
+        <p>Your health dashboard is ready. Check appointments, reports and emergency support.</p>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="card">
+        <h3>Quick Stats</h3>
+
+        <div class="stats-grid">
+
+          <a href="appointment.html" class="stat-card">
+            <h4>Book Appointments</h4>
+            <p>Upcoming</p>
+            <h2 id="statAppt">0</h2>
+          </a>
+
+          <a href="reports.html" class="stat-card">
+            <h4>Reports</h4>
+            <p>Available</p>
+            <h2>2</h2>
+          </a>
+
+          <a href="emergency.html" class="stat-card">
+            <h4>Support</h4>
+            <p>Emergency</p>
+            <h2>24/7</h2>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- APPOINTMENT LIST -->
+      <div class="card">
+        <h3>Upcoming Appointments</h3>
+        <div id="appointmentDetails">
+          <p class="muted">No upcoming bookings</p>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <button onclick="location.href='appointment.html'">📅 Book Appointment</button>
+        <button class="secondary" onclick="location.href='reports.html'">📄 View Medical Reports</button>
+        <button class="secondary" onclick="location.href='emergency.html'">🚑 Emergency Support</button>
+      </div>
+
+      <!-- REMINDERS -->
+      <div class="card">
+        <h3>Reminders</h3>
+        <p>💊 Take BP medicine at 8:00 PM</p>
+        <p>📅 Follow-up visit in 7 days</p>
+      </div>
+
+    </div>
+  </div>
+
+ <!-- FOOTER -->
+<div class="footer">
+  <a href="dashboard.html">📋 Home</a>
+  <a href="appointment.html">📅 Book</a>
+  <a href="reports.html">📄 Reports</a>
+  <a href="emergency.html">🚑 Support</a>
+</div>
+
+<script>
+  const appointmentDetails = document.getElementById("appointmentDetails");
+  const statAppt = document.getElementById("statAppt");
+
+  function renderAppointments() {
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    appointmentDetails.innerHTML = "";
+
+    statAppt.innerText = appointments.length;
+
+    if (appointments.length === 0) {
+      appointmentDetails.innerHTML =
+        `<p class="muted">No upcoming bookings</p>`;
+      return;
+    }
+
+    appointments.slice().reverse().forEach((app, index) => {
+      const realIndex = appointments.length - 1 - index;
+
+      const div = document.createElement("div");
+      div.className = "appointment-item";
+      div.innerHTML = `
+        <h4>${app.doctor}</h4>
+        <p>${app.date} • ${app.time}</p>
+        <div class="appointment-actions">
+          <span class="tag">Confirmed</span>
+          <button class="cancel-btn" onclick="cancelAppointment(${realIndex})">Cancel</button>
+        </div>
+      `;
+
+      appointmentDetails.appendChild(div);
+    });
+  }
+
+  function cancelAppointment(index) {
+    if (!confirm("Are you sure you want to cancel this appointment?")) return;
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    appointments.splice(index, 1);
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+    renderAppointments();
+  }
+
+  renderAppointments();
+</script>
+<script>
+function openNotifications() {
+  alert("No new notifications");
+}
+document.getElementById("userName").innerText =
+  localStorage.getItem("userName") || "User";
+
+</script>
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="profile.html"><strong>👤</strong>Profile</a>
+</div>
+
+
+
+</body>
+</html>

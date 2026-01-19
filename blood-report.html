@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Blood Test Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    .app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+    :root {
+      --blue1: #0d47a1;
+      --blue2: #1976d2;
+      --light: #f4f8ff;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+      --border: #e2e8f0;
+      --green: #22c55e;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f9fbff);
+      color: var(--text);
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, var(--blue2), var(--blue1));
+      color: white;
+      padding: 18px;
+      font-weight: 700;
+      font-size: 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 24px auto;
+      padding: 0 16px 90px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--blue1);
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 6px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      margin-top: 10px;
+    }
+
+    /* For different tag colors */
+    .tag.green { color: var(--green); border-color: #a7f3d0; background: #ecfdf3; }
+    .tag.orange { color: var(--orange); border-color: #fde68a; background: #fffbeb; }
+    .tag.red { color: var(--red); border-color: #fecaca; background: #fff1f2; }
+
+    button.secondary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--blue2);
+      background: white;
+      color: var(--blue2);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button.secondary:hover {
+      background: #e3f2fd;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: white;
+      border-top: 1px solid #ddd;
+      padding: 10px 0;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--blue2);
+      font-size: 13px;
+    }
+
+    @media (max-width: 480px){
+      .container { padding-bottom: 120px; }
+      .card { padding: 16px; }
+      button.secondary { padding: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+  <div class="top-bar">🧪 Blood Test Report</div>
+
+  <div class="container">
+
+    <!-- PATIENT INFO -->
+    <div class="card">
+      <h3>Patient Information</h3>
+      <p><strong>Name:</strong> Patient</p>
+      <p><strong>Age:</strong> 35 Years</p>
+      <p><strong>Date:</strong> 10 Jan 2026</p>
+      <span class="tag green">Report Generated</span>
+    </div>
+
+    <!-- SUGAR / DIABETES -->
+    <div class="card">
+      <h3>Diabetes Profile</h3>
+      <p>Fasting Blood Sugar: <strong>92 mg/dL</strong></p>
+      <p>Post-Meal Blood Sugar: <strong>118 mg/dL</strong></p>
+      <p>HbA1c: <strong>5.4%</strong></p>
+      <span class="tag green">Non-Diabetic</span>
+    </div>
+
+    <!-- CHOLESTEROL -->
+    <div class="card">
+      <h3>Cholesterol Profile</h3>
+      <p>Total Cholesterol: <strong>178 mg/dL</strong></p>
+      <p>LDL (Bad): <strong>98 mg/dL</strong></p>
+      <p>HDL (Good): <strong>52 mg/dL</strong></p>
+      <p>Triglycerides: <strong>130 mg/dL</strong></p>
+      <span class="tag green">Normal</span>
+    </div>
+
+    <!-- BLOOD COUNTS -->
+    <div class="card">
+      <h3>Complete Blood Count</h3>
+      <p>Hemoglobin: <strong>13.5 g/dL</strong></p>
+      <p>WBC Count: <strong>6,200 /µL</strong></p>
+      <p>Platelets: <strong>2.5 lakh /µL</strong></p>
+    </div>
+
+    <!-- DOCTOR NOTES -->
+    <div class="card">
+      <h3>Doctor’s Remarks</h3>
+      <p class="muted">
+        Blood sugar and cholesterol levels are within normal limits.
+        Maintain regular exercise and a balanced diet.
+      </p>
+    </div>
+
+    <button class="secondary" onclick="history.back()">⬅ Back</button>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="dashboard.html"><strong>📋</strong>Home</a>
+    <a href="reports.html"><strong>📄</strong>Reports</a>
+  </div>
+
+</body>
+</html>

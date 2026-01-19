@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Emergency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style> 
+  .app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+    /* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6ff;
+  color: #1a1a1a;
+}
+
+/* ---------- Top Bar ---------- */
+.top-bar {
+  width: 100%;
+  padding: 18px 20px;
+  background: linear-gradient(90deg, #276cd4, #3776ac);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Main Container ---------- */
+.container {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 10px;
+  padding-bottom: 140px; /* space for footer */
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin: 16px 0;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e6e8ff;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #1b2a4a;
+}
+
+.muted {
+  color: #6c7484;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Emergency Buttons ---------- */
+.emergency-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 16px;
+  margin: 10px 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.emergency-btn.call {
+  background: linear-gradient(90deg, #2a74cf, #246ea3);
+  color: white;
+  border: none;
+}
+
+.emergency-btn.chat {
+  background: #ffffff;
+  color: #2561a1;
+  border: 2px solid #3a67ae;
+}
+
+/* Hover Effects */
+.emergency-btn.call:hover {
+  opacity: 0.95;
+}
+
+.emergency-btn.chat:hover {
+  background: #1968de;
+  color: white;
+}
+
+/* ---------- Back Button ---------- */
+button.secondary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2a44;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button.secondary:hover {
+  transform: translateY(-2px);
+  background: #f2f6ff;
+}
+
+/* ---------- Bottom Navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #e9ecef;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #1f2a44;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.bottom-nav a strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+  </style>
+</head>
+<body>
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+<!-- TOP BAR -->
+<div class="top-bar">🚑 Emergency</div>
+
+<div class="container">
+
+  <!-- MAIN EMERGENCY CARD -->
+  <div class="card">
+    <h3>Immediate Assistance</h3>
+    <p class="muted">24/7 emergency medical support</p>
+
+    <!-- CALL BUTTON -->
+    <a href="tel:108" class="emergency-btn call">
+      📞 Call Emergency (8180995678)
+    </a>
+
+    <!-- CHAT BUTTON -->
+    <button class="emergency-btn chat" onclick="openChat()">
+      💬 Chat with Helpdesk
+    </button>
+  </div>
+
+  <!-- INFO CARD -->
+  <div class="card">
+    <h3>When to use Emergency</h3>
+    <p>• Chest pain or breathing difficulty</p>
+    <p>• Severe injury or bleeding</p>
+    <p>• Sudden unconsciousness</p>
+  </div>
+
+  <!-- BACK BUTTON -->
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="emergency.html"><strong>🚑</strong>Emergency</a>
+</div>
+
+<script>
+  function openChat() {
+    alert("Connecting you to emergency helpdesk...");
+  }
+</script>
+
+</body>
+</html>

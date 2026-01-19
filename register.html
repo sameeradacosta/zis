@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Create Account | SmartCare HMS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f9fbff);
+      margin: 0;
+    }
+
+    .app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+
+    .app-logo span {
+      color: #1976d2;
+    }
+
+    .top-bar {
+      text-align: center;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: 600;
+      background: #1976d2;
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 120px);
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 5px;
+      color: #0d47a1;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #1976d2;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1976d2;
+      color: white;
+    }
+
+    button:hover {
+      background: #0d47a1;
+    }
+
+    button.secondary {
+      background: #e3f2fd;
+      color: #1976d2;
+      margin-top: 10px;
+    }
+
+    button.secondary:hover {
+      background: #bbdefb;
+    }
+
+    #registerMsg {
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      background: white;
+      border-top: 1px solid #ddd;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #1976d2;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px;
+      }
+    }
+    .error {
+  display: block;
+  color: #d32f2f;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+
+<body>
+
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+
+<div class="top-bar">Create Account</div>
+
+<div class="container">
+  <div class="card">
+    <h3>New User Registration</h3>
+    <p>Create your account to access SmartCare services</p>
+
+    <form id="registerForm">
+
+  <input type="text" id="fullname" placeholder="Full Name" required>
+  <small class="error" id="nameError"></small>
+
+  <input type="email" id="email" placeholder="Email Address" required>
+<small class="error" id="emailError"></small>
+
+
+  <input type="password" id="password" placeholder="Create Password" required>
+  <small class="error" id="passError"></small>
+
+  <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+  <small class="error" id="confirmError"></small>
+
+  <button type="submit">Register</button>
+   <!-- ✅ Back to Login Button INSIDE FORM -->
+  <button type="button" class="secondary" onclick="location.href='login.html'">
+    Back to Login
+  </button>
+
+
+</form>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="index.html"><strong>🏠</strong> Home</a>
+  <a href="login.html"><strong>🔐</strong> Login</a>
+</div>
+
+<script>
+const nameInput = document.getElementById("fullname");
+const emailInput = document.getElementById("email");
+const passInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirmPassword");
+
+const nameError = document.getElementById("nameError");
+const passError = document.getElementById("passError");
+const confirmError = document.getElementById("confirmError");
+
+const nameRegex = /^[A-Za-z ]{3,}$/;
+const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+// Name validation
+nameInput.addEventListener("input", () => {
+  if (!nameRegex.test(nameInput.value)) {
+    nameError.innerText = "Only letters, minimum 3 characters.";
+  } else {
+    nameError.innerText = "";
+  }
+});
+
+// Password validation
+passInput.addEventListener("input", () => {
+  if (!passRegex.test(passInput.value)) {
+    passError.innerText =
+      "8+ chars, uppercase, lowercase & number required.";
+  } else {
+    passError.innerText = "";
+  }
+});
+
+// Confirm password check
+confirmInput.addEventListener("input", () => {
+  if (confirmInput.value !== passInput.value) {
+    confirmError.innerText = "Passwords do not match.";
+  } else {
+    confirmError.innerText = "";
+  }
+});
+
+// Final submit check
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  if (
+  nameError.innerText !== "" ||
+  emailError.innerText !== "" ||
+  passError.innerText !== "" ||
+  confirmError.innerText !== ""
+)
+ {
+    e.preventDefault();
+  } else {
+    e.preventDefault();
+    window.location.href = "dashboard.html";
+  }
+});
+const emailError = document.getElementById("emailError");
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+emailInput.addEventListener("input", () => {
+  if (!emailRegex.test(emailInput.value)) {
+    emailError.innerText = "Enter a valid email (example@domain.com)";
+  } else {
+    emailError.innerText = "";
+  }
+});
+
+</script>
+
+
+</body>
+</html>

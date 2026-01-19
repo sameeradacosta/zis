@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reports</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    .app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+    :root{
+      --blue1:#0d47a1;
+      --blue2:#1976d2;
+      --light:#f4f8ff;
+      --card:#ffffff;
+      --text:#333;
+      --muted:#777;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f9fbff);
+      color: var(--text);
+    }
+
+    /* TOP BAR */
+    .top-bar{
+      background: linear-gradient(135deg, var(--blue2), var(--blue1));
+      color:white;
+      text-align:center;
+      padding: 18px;
+      font-weight: 700;
+      font-size: 20px;
+      position: sticky;
+      top:0;
+      z-index: 10;
+    }
+
+    .container{
+      padding: 18px;
+      max-width: 1100px;
+      margin: auto;
+      padding-bottom: 90px; /* footer space */
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+
+    .card h3{
+      margin:0 0 6px;
+      color: var(--blue1);
+    }
+
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* REPORT LINKS */
+    .report-link{
+      display:block;
+      background: #f2f7ff;
+      border: 1px solid #dfe7f7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      text-decoration:none;
+      color: var(--text);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .report-link:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .report-link span{
+      display:block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* BUTTONS */
+    button{
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border:none;
+      font-weight: 700;
+      cursor:pointer;
+      background: var(--blue2);
+      color:white;
+      margin-top: 16px;
+      font-size: 15px;
+    }
+
+    button.secondary{
+      background: #e3f2fd;
+      color: var(--blue2);
+    }
+
+    /* FOOTER */
+    .footer{
+      background: white;
+      padding: 12px;
+      border-top: 1px solid #ddd;
+      position: fixed;
+      bottom:0;
+      width:100%;
+      display:flex;
+      justify-content: space-around;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+    }
+
+    .footer a{
+      text-decoration:none;
+      color: var(--blue2);
+      font-weight: 700;
+      font-size: 13px;
+      text-align:center;
+    }
+
+    @media (max-width: 480px){
+      .card{
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+<!-- TOP BAR -->
+<div class="top-bar">Medical Reports</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Your Reports</h3>
+    <p>Tap a report to view details</p>
+
+    <a href="blood-report.html" class="report-link">
+      🧪 Blood Test Report
+      <span>Cholesterol • Diabetes • CBC</span>
+    </a>
+
+    <a href="xray-report.html" class="report-link">
+      🩻 X-Ray Report
+      <span>Chest scan & findings</span>
+    </a>
+
+    <a href="prescription-history.html" class="report-link">
+      📄 Prescription History
+      <span>Past & current medicines</span>
+    </a>
+  </div>
+
+  <!-- BACK BUTTON -->
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="reports.html"><strong>📄</strong>Reports</a>
+  <a href="appointment.html"><strong>📅</strong>Book</a>
+</div>
+
+</body>
+</html>

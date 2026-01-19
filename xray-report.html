@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>X-Ray Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<style> /* ---------- Global Reset ---------- */
+.app-logo {
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  z-index: 1000;
+}
+
+.app-logo span {
+  color: var(--dark-blue);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .app-logo {
+    font-size: 18px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .card {
+    margin: 15px;
+  }
+}
+.app-logo {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #133e80;
+    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f6f8ff;
+  color: #1a1a1a;
+}
+
+/* ---------- Top Bar ---------- */
+.top-bar {
+  width: 100%;
+  padding: 18px 20px;
+  background: linear-gradient(90deg, #4a7cff, #1ea3ff);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Main Container ---------- */
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin: 14px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e6e8ff;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #1f2a44;
+}
+
+.card p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.muted {
+  color: #5b6478;
+  font-size: 14px;
+}
+
+/* ---------- Tag Style ---------- */
+.tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #dff7e3;
+  color: #1a7f3c;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---------- Button ---------- */
+button.secondary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2a44;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button.secondary:hover {
+  transform: translateY(-2px);
+  background: #f2f6ff;
+}
+
+/* ---------- Bottom Navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid #e9ecef;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #1f2a44;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.bottom-nav a strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 10px;
+  padding-bottom: 120px; /* <-- ADD THIS */
+}
+
+</style>
+<body>
+<div class="app-logo">
+  SmartCare HMS 
+</div>
+<div class="top-bar">🩻 X-Ray Report</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Scan Details</h3>
+    <p><strong>Body Part:</strong> Chest</p>
+    <p><strong>Date:</strong> 08 Jan 2026</p>
+    <p><strong>Ref Doctor:</strong> Dr. A. Sharma</p>
+    <span class="tag">Clear</span>
+  </div>
+
+  <div class="card">
+    <h3>Findings</h3>
+    <p>✔ Lungs are clear</p>
+    <p>✔ No fluid accumulation</p>
+    <p>✔ No fractures detected</p>
+  </div>
+
+  <div class="card">
+    <h3>Radiologist Notes</h3>
+    <p class="muted">
+      No abnormal shadows observed.
+      Clinical correlation advised if symptoms persist.
+    </p>
+  </div>
+
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+</div>
+
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="reports.html"><strong>📄</strong>Reports</a>
+</div>
+
+</body>
+</html>
